@@ -1,0 +1,42 @@
+<button type="button" class="btn btn-dark" (click)="getAdvice()">get advice</button>
+<br><br>
+<div class="row">
+    <div class="col-6">
+        <div class="card" style="width: 18rem;">
+            <div class="card-body">
+                <h3>From method call using Inject</h3>
+                <p class="card-text">{{resultFromInjection?.advice}}</p>
+                <button type="button" class="btn btn-primary" (click)="getAdvice()">I dont like it</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6">
+        <div class="card" style="width: 18rem;">
+            <div class="card-body">
+                <h3>From method call using Contructor Inject and to load data used signal</h3>
+                <p class="card-text">{{resultFromConstructorInjection()?.advice}}</p>
+                <button type="button" class="btn btn-primary" (click)="getAdvicefromConstructor()">I dont like it</button>
+            </div>
+        </div>
+    </div>
+
+    <div class="col-6">
+        <div class="card" style="width: 18rem;">
+            <div class="card-body">
+                <h3>From method call using Contructor Inject but using OnInIt</h3>
+                <p class="card-text">{{resultFromInjectionOnit?.advice}}</p>
+                <button type="button" class="btn btn-primary" (click)="getAdvicefromConstructor()">I dont like it</button>
+            </div>
+        </div>
+    </div>
+</div>
+<br><br><br>
+Here I faced timing issue approach as page was getting loaded but the api calls works in Asyc way
+so data was not provided 
+
+<h1>Solution</h1>
+1. use ngOnInIt <br>
+2. use signal
+
+<h1>or be an idiot and click twice</h1>

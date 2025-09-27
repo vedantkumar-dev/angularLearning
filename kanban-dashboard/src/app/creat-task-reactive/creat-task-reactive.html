@@ -1,0 +1,59 @@
+<form [formGroup]="tasks">
+  <div class="form-group">
+    <label>Title</label>
+    <input type="text" class="form-control" placeholder="Enter title" formControlName="title">
+    <div class="text-danger">
+        @if (tasks.controls["title"].touched && tasks.controls["title"].errors?.["required"]) {
+            <span>provide valid you idiot</span>
+        }@else if (tasks.controls["title"].touched && tasks.controls["title"].errors?.["minlength"]) {
+            <span>idiot !!!! at least give 5 length title</span>
+        }
+    </div>
+</div>
+
+  <div class="form-group">
+    <label>description</label>
+    <input type="text" class="form-control" placeholder="Enter description" formControlName="description">
+  </div>
+
+  <div class="form-group">
+    <label>Completion date</label>
+    <input type="date" class="form-control" placeholder="Enter Completion date" formControlName="dueDate">
+  </div>
+
+  <div class="form-check">
+    <input type="checkbox" class="form-check-input" id="exampleCheck1" formControlName="isChecked">
+    <label class="form-check-label" for="exampleCheck1">Check me out</label>
+  </div>
+
+  <button type="submit" class="btn btn-primary" (click)="addTask()" [disabled]="tasks.invalid">Submit</button>
+  <button type="submit" class="btn btn-secondary mx-2" (click)="clearTask()">Reset</button>
+</form>
+
+<br><br>
+<table class="table">
+    <thead>
+        <tr>
+            <th>id</th>
+            <th>title</th>
+            <th>description</th>
+            <th>dueDate</th>
+            <th>has agreed</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(tasks of taskList; track tasks.title){
+            <tr>
+                <th>{{$index + 1}}</th>
+                <th>{{tasks.title}}</th>
+                <th>{{tasks.description}}</th>
+                <th>{{tasks.dueDate}}</th>
+                @if (tasks.isChecked) {
+                    <th>Yes</th>
+                }@else {
+                    <th>No</th>
+                }
+            </tr>
+        }
+    </tbody>
+</table>

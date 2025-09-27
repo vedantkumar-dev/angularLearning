@@ -1,0 +1,62 @@
+<form #formValidations = "ngForm">
+    <!-- above formValidations will be used to validate form i.e.., disabling button -->
+  <div class="form-group">
+    <label>Title</label>
+    <!-- in form if we are using ngModel then we have to use name as well -->
+    <input type="text" class="form-control" placeholder="Enter title" #Htitle = "ngModel" [(ngModel)] = "tasks.title" name = "title" required minlength="5">
+    <!-- Htitle will be used for validations -->
+    <div class="text-danger">
+        @if(Htitle.touched && Htitle.errors?.['required']){
+            <span>This is mandatory field.</span>
+        }@else if(Htitle.touched && Htitle.errors?.['minlength']){
+            <span>Minimum 5 characters are required.</span>
+        }
+    </div>
+  </div>
+
+  <div class="form-group">
+    <label>description</label>
+    <input type="text" class="form-control" placeholder="Enter description" [(ngModel)] = "tasks.description" name = "description">
+  </div>
+
+  <div class="form-group">
+    <label>Completion date</label>
+    <input type="date" class="form-control" placeholder="Enter Completion date" [(ngModel)] = "tasks.dueDate" name = "dueDate">
+  </div>
+
+  <div class="form-check">
+    <input type="checkbox" class="form-check-input" id="exampleCheck1" [(ngModel)] = "tasks.isChecked" name = "isChecked" required>
+    <label class="form-check-label" for="exampleCheck1">Check me out</label>
+  </div>
+
+  <button type="submit" class="btn btn-primary" (click) = "addData()" [disabled]="formValidations.invalid">Submit</button>
+  <button type="submit" class="btn btn-secondary mx-2" (click) = "resetForm()">Reset</button>
+</form>
+
+<br><br>
+<table class="table">
+    <thead>
+        <tr>
+            <th>id</th>
+            <th>title</th>
+            <th>description</th>
+            <th>dueDate</th>
+            <th>has agreed</th>
+        </tr>
+    </thead>
+    <tbody>
+        @for(tasks of taskList; track tasks.title){
+            <tr>
+                <th>{{$index + 1}}</th>
+                <th>{{tasks.title}}</th>
+                <th>{{tasks.description}}</th>
+                <th>{{tasks.dueDate}}</th>
+                @if (tasks.isChecked) {
+                    <th>Yes</th>
+                }@else {
+                    <th>No</th>
+                }
+            </tr>
+        }
+    </tbody>
+</table>
